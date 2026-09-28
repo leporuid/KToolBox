@@ -152,13 +152,19 @@ class DownloadWorkerPool:
     async def run(self, queue: FairJobQueue) -> DownloadSummary:
         summary = DownloadSummary()
         limits = httpx.Limits(max_connections=self.concurrency, max_keepalive_connections=self.concurrency)
+        headers = {"User-Agent": config.downloader.user_agent} if config.downloader.user_agent else None
         async with (
             httpx.AsyncClient(
                 verify=config.ssl_verify,
                 cookies={"session": config.downloader.session_key} if config.downloader.session_key else None,
+                headers=headers,
                 limits=limits,
             ) as client,
-            httpx.AsyncClient(verify=config.ssl_verify, limits=limits) as temporary_client,
+            httpx.AsyncClient(
+                verify=config.ssl_verify,
+                headers=headers,
+                limits=limits,
+            ) as temporary_client,
         ):
             download = self._download or partial(
                 _download_job,

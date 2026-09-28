@@ -318,9 +318,12 @@ class Downloader:
                 await self._wait_for_rate_limit()
                 request_generation = self._rate_limit_generation
 
+            proxy_template = config.downloader.reverse_proxy
+            # Safely replace placeholder using replace (str.format fails on URLs containing curly braces)
+            download_url = proxy_template.replace("{}", self._url) if "{}" in proxy_template else proxy_template
             async with self._client.stream(
                 method="GET",
-                url=config.downloader.reverse_proxy.format(self._url),
+                url=download_url,
                 follow_redirects=True,
                 timeout=config.downloader.timeout,
                 headers={"Range": f"bytes={temp_size}-"},
@@ -329,9 +332,16 @@ class Downloader:
                 if history is not None and missing_key is not None:
                     if res.status_code == httpx.codes.NOT_FOUND and not res.history:
                         await history.record(missing_key)
-                    elif res.status_code == httpx.codes.PARTIAL_CONTENT:
+                    elif res.status_code in (httpx.codes.OK, httpx.codes.PARTIAL_CONTENT):
                         await history.clear(missing_key)
-                if res.status_code != httpx.codes.PARTIAL_CONTENT:
+                if res.status_code == httpx.codes.OK:
+                    # Server ignored Range header and returned full content (200 OK): reset temp file
+                    temp_size = 0
+                    try:
+                        await aiofiles.os.remove(temp_filepath)
+                    except FileNotFoundError:
+                        pass
+                elif res.status_code != httpx.codes.PARTIAL_CONTENT:
                     self._url = self._initial_url
                     return DownloaderRet(
                         code=RetCodeEnum.GeneralFailure,
@@ -380,6 +390,20 @@ class Downloader:
                             progress.advance(len(chunk))
 
             # Download finished
+            # Integrity check: verify actual written bytes against total_size if known
+            if total_size is not None:
+                actual_size = (await aiofiles.os.stat(temp_filepath)).st_size
+                if actual_size != total_size:
+                    self._url = self._initial_url
+                    return DownloaderRet(
+                        code=RetCodeEnum.GeneralFailure,
+                        message=generate_msg(
+                            "Download incomplete",
+                            expected=total_size,
+                            actual=actual_size,
+                            filename=save_filepath,
+                        ),
+                    )
             if config.downloader.use_bucket and bucket_file_path is not None:
                 bucket_file_path.parent.mkdir(parents=True, exist_ok=True)
                 await aiofiles.os.link(temp_filepath, bucket_file_path)
