@@ -124,7 +124,7 @@ class PawchiveClient:
         self._sleep = sleep
         self._owns_http_client = http_client is None
         if http_client is not None and user_agent:
-            # 外部传入 client 时也要应用自定义 UA（仅当调用方没自带 UA 时覆盖）
+            # Apply custom User-Agent when external client is passed
             http_client.headers["User-Agent"] = user_agent
         self._http_client = http_client or httpx.AsyncClient(
             verify=verify,
