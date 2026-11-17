@@ -43,6 +43,7 @@ def create_pawchive_client(*, max_retry_wait: float = math.inf) -> PawchiveClien
         retry_interval=config.api.retry_interval,
         max_retry_wait=max_retry_wait,
         verify=config.ssl_verify,
+        user_agent=config.api.user_agent,
     )
 
 

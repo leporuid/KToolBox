@@ -39,13 +39,16 @@ async def test_client_factory_and_scopes() -> None:
     config.api.timeout = 9
     config.api.retry_times = 2
     config.api.retry_interval = 0.5
+    config.api.user_agent = "KToolBox-Test/1.0"
 
     client = create_pawchive_client()
     assert isinstance(client, PawchiveClient)
     assert str(client._base_url) == "https://example.test/custom"
     assert client._timeout == 9
     assert client._max_retry_wait == float("inf")
+    assert client._http_client.headers.get("User-Agent") == "KToolBox-Test/1.0"
     await client.aclose()
+    config.api.user_agent = ""
 
     interactive = create_pawchive_client(max_retry_wait=10)
     assert interactive._max_retry_wait == 10
