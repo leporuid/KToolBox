@@ -30,6 +30,9 @@ Asynchronous CLI, typed Python client, FastMCP server, and React WebUI for Pawch
   - Leave upstream legacy modules excluded by `.github/workflows/quality.yml` (such as `ktoolbox/_cli_zh.py`, `ktoolbox/model.py`, and package `__init__.py` star-imports) untouched unless specifically targeted, to prevent rebase conflicts.
   - Stage only modified target files and use Conventional Commits.
 
+## Error Handling (Fail-Fast)
+- **No Silent Fallbacks**: Never mask Python or TypeScript failures with bare `except: pass`/`catch` or silent defaults (`??`, `or {}`). Always propagate explicit errors or non-zero exit codes.
+
 ---
 
 ## 3. FastMCP & OpenAPI Contract
