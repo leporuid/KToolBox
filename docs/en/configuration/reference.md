@@ -26,6 +26,7 @@ On narrow screens, swipe tables horizontally to inspect every column.
 | `timeout` | float | `5.0` | Per-request timeout in seconds. |
 | `retry_times` | integer | `3` | Additional attempts for transport, `429`, and `5xx` failures. |
 | `retry_interval` | float | `2.0` | Delay between API attempts in seconds. After `429`, the server's `Retry-After` is used, or the delay doubles with each attempt (300 seconds at most). |
+| `user_agent` | string | empty | Custom User-Agent header sent with API requests. Empty string uses the httpx default (backward compatible). |
 
 The API group intentionally contains no session key.
 
@@ -50,6 +51,7 @@ The API group intentionally contains no session key.
 | `bucket_path` | path | `.ktoolbox/bucket_storage` | Local bucket directory. |
 | `reverse_proxy` | string | `{}` | Download URL template; `{}` is replaced by the source URL. |
 | `keep_metadata` | boolean | `True` | Preserve remote modification metadata when available. |
+| `user_agent` | string | empty | Custom User-Agent header sent with file download requests. Empty string uses the httpx default (backward compatible). |
 
 Bucket mode disables itself when the target filesystem cannot create hard links.
 

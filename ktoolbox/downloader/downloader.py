@@ -6,7 +6,6 @@ from functools import cached_property, partial
 from pathlib import Path
 from typing import Any, cast
 from urllib.parse import unquote, urlparse
-from weakref import WeakKeyDictionary
 
 import aiofiles  # type: ignore[import-untyped]
 import aiofiles.os  # type: ignore[import-untyped]
@@ -79,30 +78,6 @@ class Downloader:
     """Pauses in a row caused by HTTP 429; each one doubles the next"""
     _rate_limit_generation: int = 0
     """Changes whenever a pause is extended, so responses can be matched to their request's pause state"""
-
-    _loop_rate_locks: WeakKeyDictionary[asyncio.AbstractEventLoop, Lock] = WeakKeyDictionary()
-    _loop_next_slot: WeakKeyDictionary[asyncio.AbstractEventLoop, float] = WeakKeyDictionary()
-
-    @classmethod
-    async def _throttle_tps(cls, tps_limit: float) -> None:
-        if tps_limit <= 0:
-            return
-        try:
-            loop = asyncio.get_running_loop()
-        except (AttributeError, RuntimeError):
-            return
-        lock = cls._loop_rate_locks.get(loop)
-        if lock is None:
-            lock = Lock()
-            cls._loop_rate_locks[loop] = lock
-        interval = 1.0 / tps_limit
-        async with lock:
-            now = time.monotonic()
-            scheduled = max(now, cls._loop_next_slot.get(loop, now))
-            cls._loop_next_slot[loop] = scheduled + interval
-        delay = scheduled - now
-        if delay > 0:
-            await asyncio.sleep(delay)
 
     @classmethod
     def _track_rate_limit(cls, response: httpx.Response, *, request_generation: int) -> None:

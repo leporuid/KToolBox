@@ -25,8 +25,8 @@ ReactDOM.createRoot(document.getElementById("root")!, {
           ua: navigator.userAgent,
         }),
       );
-    } catch {
-      /* noop */
+    } catch (err) {
+      console.error("Failed to report client error beacon:", err);
     }
   },
 }).render(

@@ -310,3 +310,13 @@ def make_downloader(path: Path, client: httpx.AsyncClient) -> TemporaryDownloade
 
 def _entries(path: Path) -> set[str]:
     return {item.name for item in path.iterdir()}
+
+
+async def test_temporary_downloader_handles_zero_tps_limit(tmp_path: Path) -> None:
+    config.downloader.tps_limit = 0
+    transport = httpx.MockTransport(lambda request: httpx.Response(200, content=b"content"))
+    async with httpx.AsyncClient(transport=transport) as client:
+        downloader = make_downloader(tmp_path, client)
+        res = await downloader.run()
+        assert res.data == "fixture.zip"
+        assert (tmp_path / "fixture.zip").read_bytes() == b"content"

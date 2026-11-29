@@ -26,6 +26,7 @@
 | `timeout` | 浮点数 | `5.0` | 单次请求超时秒数。 |
 | `retry_times` | 整数 | `3` | 传输错误、`429` 和 `5xx` 的额外尝试次数。 |
 | `retry_interval` | 浮点数 | `2.0` | API 尝试间隔秒数。遇到 `429` 时按服务器的 `Retry-After` 等待，否则每次尝试加倍（最长 300 秒）。 |
+| `user_agent` | 字符串 | 空 | 随 API 请求发送的自定义 User-Agent 头；空字符串表示使用 httpx 默认值（向后兼容）。 |
 
 API 配置组有意不包含会话密钥。
 
@@ -50,6 +51,7 @@ API 配置组有意不包含会话密钥。
 | `bucket_path` | 路径 | `.ktoolbox/bucket_storage` | 本地存储桶目录。 |
 | `reverse_proxy` | 字符串 | `{}` | 下载 URL 模板；`{}` 替换为源 URL。 |
 | `keep_metadata` | 布尔值 | `True` | 可用时保留远端修改时间等元数据。 |
+| `user_agent` | 字符串 | 空 | 随文件下载请求发送的自定义 User-Agent 头；空字符串表示使用 httpx 默认值（向后兼容）。 |
 
 目标文件系统无法创建硬链接时，存储桶模式会自动禁用。
 

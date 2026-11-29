@@ -74,7 +74,8 @@ class TemporaryDownloader(Downloader):
             request.headers.pop("authorization", None)
             request.headers.pop("range", None)
             async with Downloader.wait_lock:
-                await asyncio.sleep(1 / config.downloader.tps_limit)
+                if config.downloader.tps_limit > 0:
+                    await asyncio.sleep(1 / config.downloader.tps_limit)
                 await Downloader._wait_for_rate_limit()
                 request_generation = Downloader._rate_limit_generation
             token = _signed_request.set(True)

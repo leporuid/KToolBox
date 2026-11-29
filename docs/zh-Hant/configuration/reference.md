@@ -26,6 +26,7 @@
 | `timeout` | 浮點數 | `5.0` | 每個請求的逾時秒數。 |
 | `retry_times` | 整數 | `3` | 傳輸、`429` 與 `5xx` 失敗後的額外嘗試次數。 |
 | `retry_interval` | 浮點數 | `2.0` | API 嘗試之間的延遲秒數。遇到 `429` 時依伺服器的 `Retry-After` 等待，否則每次嘗試加倍（最長 300 秒）。 |
+| `user_agent` | 字串 | 空 | 隨 API 請求發送的自訂 User-Agent；空字串表示使用 httpx 預設值（向後相容）。 |
 
 API 群組刻意不包含工作階段金鑰。
 
@@ -50,6 +51,7 @@ API 群組刻意不包含工作階段金鑰。
 | `bucket_path` | 路徑 | `.ktoolbox/bucket_storage` | 本機 Bucket 目錄。 |
 | `reverse_proxy` | 字串 | `{}` | 下載 URL 範本；`{}` 會替換成來源 URL。 |
 | `keep_metadata` | 布林值 | `True` | 可用時保留遠端修改中繼資料。 |
+| `user_agent` | 字串 | 空 | 隨檔案下載請求發送的自訂 User-Agent；空字串表示使用 httpx 預設值（向後相容）。 |
 
 目標檔案系統無法建立硬連結時，Bucket 模式會自行停用。
 

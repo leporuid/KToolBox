@@ -26,6 +26,7 @@ Sur un écran étroit, faites défiler les tableaux horizontalement pour consult
 | `timeout` | nombre réel | `5.0` | Délai de chaque requête en secondes. |
 | `retry_times` | entier | `3` | Tentatives supplémentaires pour les échecs de transport, `429` et `5xx`. |
 | `retry_interval` | nombre réel | `2.0` | Délai entre les tentatives d'API en secondes. Après un `429`, le `Retry-After` du serveur est utilisé, sinon le délai double à chaque tentative (300 secondes au maximum). |
+| `user_agent` | chaîne | vide | En-tête User-Agent personnalisé envoyé avec les requêtes API. Chaîne vide = défaut httpx (rétrocompatible). |
 
 Le groupe API ne contient volontairement aucune clé de session.
 
@@ -50,6 +51,7 @@ Le groupe API ne contient volontairement aucune clé de session.
 | `bucket_path` | chemin | `.ktoolbox/bucket_storage` | Répertoire du stockage local. |
 | `reverse_proxy` | chaîne | `{}` | Modèle d'URL de téléchargement ; `{}` est remplacé par l'URL source. |
 | `keep_metadata` | booléen | `True` | Conserver les métadonnées distantes de modification lorsqu'elles existent. |
+| `user_agent` | chaîne | vide | En-tête User-Agent personnalisé envoyé avec les téléchargements. Chaîne vide = défaut httpx (rétrocompatible). |
 
 Le mode de stockage se désactive si le système de fichiers cible ne peut pas créer de liens physiques.
 

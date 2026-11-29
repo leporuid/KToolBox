@@ -215,7 +215,10 @@ jobs:
 
       - name: Check generated FastAPI contract and TypeScript types
         working-directory: webui
-        run: npm run check:api
+        run: uv run --no-sync npm run check:api
+
+      - name: Check configuration locale catalogs are current
+        run: uv run --no-sync python scripts/generate_config_locale_catalogs.py --check
 
       - name: Type-check and lint WebUI
         working-directory: webui

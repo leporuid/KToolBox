@@ -682,11 +682,12 @@ async def test_downloader_throttle_handles_zero_and_positive_tps(tmp_path: Path)
             result = await run_once(downloader)
             assert result.code == RetCodeEnum.Success
 
-        config.downloader.tps_limit = 200
-        await asyncio.gather(
-            Downloader._throttle_tps(200),
-            Downloader._throttle_tps(200),
-        )
+            config.downloader.tps_limit = 200
+            downloader_positive = Downloader(
+                "https://files.example.test/data/positive.bin", tmp_path, client, server_path="/positive.bin"
+            )
+            result_positive = await run_once(downloader_positive)
+            assert result_positive.code == RetCodeEnum.Success
     finally:
         config.downloader.tps_limit = prev_tps
 
