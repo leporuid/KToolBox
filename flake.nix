@@ -78,10 +78,12 @@
             (pkgs.callPackage pyproject-nix.build.packages {
               inherit python;
             }).overrideScope
-              (lib.composeManyExtensions [
-                pyproject-build-systems.overlays.default
-                uvLockedOverlay
-              ]);
+              (
+                lib.composeManyExtensions [
+                  pyproject-build-systems.overlays.default
+                  uvLockedOverlay
+                ]
+              );
 
           # Development environment with editable overlay support
           editablePythonSet = pythonSet.overrideScope (
@@ -114,7 +116,8 @@
           # Frontend bundle built hermetically via buildNpmPackage + importNpmLock
           ktoolboxWebui = pkgs.buildNpmPackage {
             pname = "ktoolbox-webui";
-            version = pyprojectToml.project.version or "0.0.0";
+            version =
+              pyprojectToml.project.version or (throw "flake.nix: missing project.version in pyproject.toml");
             src = lib.fileset.toSource {
               root = ./webui;
               fileset = lib.fileset.unions [
@@ -166,11 +169,17 @@
             }
           );
 
-          ktoolboxPackage = lib.pipe (packagedPythonSet.mkVirtualEnv "ktoolbox-app" {
-            ktoolbox = [ "webui" "urwid" ];
-          }) [
-            (env: lib.addMetaAttrs { mainProgram = "ktoolbox"; } env)
-          ];
+          ktoolboxPackage =
+            lib.pipe
+              (packagedPythonSet.mkVirtualEnv "ktoolbox-app" {
+                ktoolbox = [
+                  "webui"
+                  "urwid"
+                ];
+              })
+              [
+                (env: lib.addMetaAttrs { mainProgram = "ktoolbox"; } env)
+              ];
         in
         {
           packages = {
