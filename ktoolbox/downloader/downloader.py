@@ -87,7 +87,10 @@ class Downloader:
     async def _throttle_tps(cls, tps_limit: float) -> None:
         if tps_limit <= 0:
             return
-        loop = asyncio.get_running_loop()
+        try:
+            loop = asyncio.get_running_loop()
+        except (AttributeError, RuntimeError):
+            return
         lock = cls._loop_rate_locks.get(loop)
         if lock is None:
             lock = Lock()
@@ -339,7 +342,6 @@ class Downloader:
                 message=generate_msg(ret_msg or "Download file already exists", path=save_filepath),
             )
 
-        await self._throttle_tps(config.downloader.tps_limit)
         async with self._finished_lock:
             history = self._missing_files if config.downloader.reverse_proxy == "{}" else None
             missing_key = history.key(self._url, config.downloader.session_key) if history is not None else None
@@ -420,6 +422,7 @@ class Downloader:
                     filtered = self._size_filter_result(total_size, save_filepath)
                     if filtered is not None:
                         return filtered
+                written_size = temp_size
                 async with aiofiles.open(str(temp_filepath), "ab", self._buffer_size) as f:
                     chunk_iterator = res.aiter_bytes(self._chunk_size)
                     if progress is not None:
@@ -428,24 +431,23 @@ class Downloader:
                         if self._stop:
                             raise CancelledError
                         await f.write(chunk)
+                        written_size += len(chunk)
                         if progress is not None:
                             progress.advance(len(chunk))
 
             # Download finished
             # Integrity check: verify actual written bytes against total_size if known
-            if total_size is not None:
-                actual_size = (await aiofiles.os.stat(temp_filepath)).st_size
-                if actual_size != total_size:
-                    self._url = self._initial_url
-                    return DownloaderRet(
-                        code=RetCodeEnum.GeneralFailure,
-                        message=generate_msg(
-                            "Download incomplete",
-                            expected=total_size,
-                            actual=actual_size,
-                            filename=save_filepath,
-                        ),
-                    )
+            if total_size is not None and written_size != total_size:
+                self._url = self._initial_url
+                return DownloaderRet(
+                    code=RetCodeEnum.GeneralFailure,
+                    message=generate_msg(
+                        "Download incomplete",
+                        expected=total_size,
+                        actual=written_size,
+                        filename=save_filepath,
+                    ),
+                )
             if config.downloader.use_bucket and bucket_file_path is not None:
                 bucket_file_path.parent.mkdir(parents=True, exist_ok=True)
                 await aiofiles.os.link(temp_filepath, bucket_file_path)

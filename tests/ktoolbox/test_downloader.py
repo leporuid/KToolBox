@@ -628,6 +628,7 @@ async def test_full_200_response_restarts_temp(tmp_path: Path) -> None:
 @pytest.mark.asyncio
 async def test_incomplete_download_fails_on_size_mismatch(tmp_path: Path) -> None:
     """Verify that when actual written bytes don't match total_size, integrity check triggers failure."""
+
     def handler(request: httpx.Request) -> httpx.Response:
         return httpx.Response(
             206,
