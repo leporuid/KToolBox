@@ -21,6 +21,7 @@ CONFIG_LOCALE_CATALOGS = {
             "api.timeout": "API 逾時時間",
             "api.retry_times": "API 重試次數",
             "api.retry_interval": "API 重試間隔",
+            "api.user_agent": "API 自訂 User-Agent",
             "downloader.scheme": "檔案通訊協定",
             "downloader.files_netloc": "檔案主機",
             "downloader.file_path_prefix": "檔案路徑前綴",
@@ -38,6 +39,7 @@ CONFIG_LOCALE_CATALOGS = {
             "downloader.bucket_path": "儲存桶路徑",
             "downloader.reverse_proxy": "下載反向代理",
             "downloader.keep_metadata": "保留檔案詮釋資料",
+            "downloader.user_agent": "下載自訂 User-Agent",
             "job.count": "同時下載數",
             "job.creator_concurrency": "同時處理作者數",
             "job.include_revisions": "包含修訂版本",
@@ -129,7 +131,9 @@ CONFIG_LOCALE_CATALOGS = {
             "webui.session_absolute_hours": "從登入起計算的最長工作階段存續時間。",
             "logger.path": "記錄檔路徑；省略會停用檔案記錄。",
             "logger.level": "最低記錄層級。",
-            "logger.rotation": "Loguru 輪替條件。"
+            "logger.rotation": "Loguru 輪替條件。",
+            "api.user_agent": "隨 API 請求發送的自訂 User-Agent；空字串表示使用 httpx 預設值（向後相容）。",
+            "downloader.user_agent": "隨檔案下載請求發送的自訂 User-Agent；空字串表示使用 httpx 預設值（向後相容）。"
         }
     },
     "ja": {
@@ -150,6 +154,7 @@ CONFIG_LOCALE_CATALOGS = {
             "api.timeout": "APIタイムアウト",
             "api.retry_times": "API再試行回数",
             "api.retry_interval": "API再試行間隔",
+            "api.user_agent": "API のカスタム User-Agent",
             "downloader.scheme": "ファイルプロトコル",
             "downloader.files_netloc": "ファイルホスト",
             "downloader.file_path_prefix": "ファイルパスの接頭辞",
@@ -167,6 +172,7 @@ CONFIG_LOCALE_CATALOGS = {
             "downloader.bucket_path": "ストレージバケットのパス",
             "downloader.reverse_proxy": "ダウンロード用リバースプロキシ",
             "downloader.keep_metadata": "ファイルメタデータを保持",
+            "downloader.user_agent": "ダウンロードのカスタム User-Agent",
             "job.count": "同時ダウンロード数",
             "job.creator_concurrency": "同時クリエイター数",
             "job.include_revisions": "リビジョンを含める",
@@ -258,7 +264,9 @@ CONFIG_LOCALE_CATALOGS = {
             "webui.session_absolute_hours": "ログインから測る最大セッション期間。",
             "logger.path": "ログファイルパス。省略するとファイルログを無効化。",
             "logger.level": "最小ログレベル。",
-            "logger.rotation": "Loguru ローテーション条件。"
+            "logger.rotation": "Loguru ローテーション条件。",
+            "api.user_agent": "API リクエストとともに送信するカスタム User-Agent。空文字列は httpx 既定値（後方互換）。",
+            "downloader.user_agent": "ファイルダウンロードとともに送信するカスタム User-Agent。空文字列は httpx 既定値（後方互換）。"
         }
     },
     "ko": {
@@ -279,6 +287,7 @@ CONFIG_LOCALE_CATALOGS = {
             "api.timeout": "API 시간 제한",
             "api.retry_times": "API 재시도 횟수",
             "api.retry_interval": "API 재시도 간격",
+            "api.user_agent": "API 사용자 지정 User-Agent",
             "downloader.scheme": "파일 프로토콜",
             "downloader.files_netloc": "파일 호스트",
             "downloader.file_path_prefix": "파일 경로 접두사",
@@ -296,6 +305,7 @@ CONFIG_LOCALE_CATALOGS = {
             "downloader.bucket_path": "스토리지 버킷 경로",
             "downloader.reverse_proxy": "다운로드 리버스 프록시",
             "downloader.keep_metadata": "파일 메타데이터 유지",
+            "downloader.user_agent": "다운로드 사용자 지정 User-Agent",
             "job.count": "동시 다운로드 수",
             "job.creator_concurrency": "동시 크리에이터 수",
             "job.include_revisions": "리비전 포함",
@@ -387,7 +397,9 @@ CONFIG_LOCALE_CATALOGS = {
             "webui.session_absolute_hours": "로그인부터 측정한 최대 세션 수명.",
             "logger.path": "로그 파일 경로. 생략하면 파일 로깅 비활성화.",
             "logger.level": "최소 로그 수준.",
-            "logger.rotation": "Loguru 순환 조건."
+            "logger.rotation": "Loguru 순환 조건.",
+            "api.user_agent": "API 요청과 함께 전송되는 사용자 지정 User-Agent. 빈 문자열은 httpx 기본값(하위 호환).",
+            "downloader.user_agent": "파일 다운로드 요청과 함께 전송되는 사용자 지정 User-Agent. 빈 문자열은 httpx 기본값(하위 호환)."
         }
     },
     "fr": {
@@ -408,6 +420,7 @@ CONFIG_LOCALE_CATALOGS = {
             "api.timeout": "Délai de l’API",
             "api.retry_times": "Tentatives de l’API",
             "api.retry_interval": "Intervalle des tentatives de l’API",
+            "api.user_agent": "User-Agent personnalisé pour l’API",
             "downloader.scheme": "Protocole des fichiers",
             "downloader.files_netloc": "Hôte des fichiers",
             "downloader.file_path_prefix": "Préfixe du chemin des fichiers",
@@ -425,6 +438,7 @@ CONFIG_LOCALE_CATALOGS = {
             "downloader.bucket_path": "Chemin du stockage local",
             "downloader.reverse_proxy": "Proxy inverse de téléchargement",
             "downloader.keep_metadata": "Conserver les métadonnées des fichiers",
+            "downloader.user_agent": "User-Agent personnalisé pour les téléchargements",
             "job.count": "Téléchargements simultanés",
             "job.creator_concurrency": "Créateurs simultanés",
             "job.include_revisions": "Inclure les révisions",
@@ -516,7 +530,9 @@ CONFIG_LOCALE_CATALOGS = {
             "webui.session_absolute_hours": "Durée de vie maximale depuis la connexion.",
             "logger.path": "Chemin du journal ; l'omettre désactive la journalisation dans un fichier.",
             "logger.level": "Niveau minimal des journaux.",
-            "logger.rotation": "Condition de rotation Loguru."
+            "logger.rotation": "Condition de rotation Loguru.",
+            "api.user_agent": "En-tête User-Agent personnalisé envoyé avec les requêtes API. Chaîne vide = défaut httpx (rétrocompatible).",
+            "downloader.user_agent": "En-tête User-Agent personnalisé envoyé avec les téléchargements. Chaîne vide = défaut httpx (rétrocompatible)."
         }
     },
     "ru": {
@@ -537,6 +553,7 @@ CONFIG_LOCALE_CATALOGS = {
             "api.timeout": "Тайм-аут API",
             "api.retry_times": "Число попыток API",
             "api.retry_interval": "Интервал попыток API",
+            "api.user_agent": "Пользовательский User-Agent для API",
             "downloader.scheme": "Протокол файлов",
             "downloader.files_netloc": "Файловый хост",
             "downloader.file_path_prefix": "Префикс пути файлов",
@@ -554,6 +571,7 @@ CONFIG_LOCALE_CATALOGS = {
             "downloader.bucket_path": "Путь локального хранилища",
             "downloader.reverse_proxy": "Обратный прокси загрузки",
             "downloader.keep_metadata": "Сохранять метаданные файлов",
+            "downloader.user_agent": "Пользовательский User-Agent для загрузок",
             "job.count": "Параллельные загрузки",
             "job.creator_concurrency": "Параллельные авторы",
             "job.include_revisions": "Включать ревизии",
@@ -645,7 +663,9 @@ CONFIG_LOCALE_CATALOGS = {
             "webui.session_absolute_hours": "Максимальный срок сеанса от входа.",
             "logger.path": "Путь журнала; отсутствие отключает запись в файл.",
             "logger.level": "Минимальный уровень журналирования.",
-            "logger.rotation": "Условие ротации Loguru."
+            "logger.rotation": "Условие ротации Loguru.",
+            "api.user_agent": "Пользовательский заголовок User-Agent для запросов API. Пустая строка — значение httpx по умолчанию (совместимость).",
+            "downloader.user_agent": "Пользовательский заголовок User-Agent для загрузок файлов. Пустая строка — значение httpx по умолчанию (совместимость)."
         }
     }
 }
